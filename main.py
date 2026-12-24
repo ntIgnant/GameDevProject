@@ -36,6 +36,13 @@ level_1.load_assets()
 level_2.load_assets()
 level_3.load_assets()
 
+# Level cameras are created with the default size, re-scale them in case the save file changed the resolution
+if settings.CURRENT_RESOLUTION != "HD":
+    pause_menu.rebuild_layout()
+    level_1.rebuild_layout()
+    level_2.rebuild_layout()
+    level_3.rebuild_layout()
+
 running = True # boolean for the general game loop
 state = "menu" # this will vary depending on the state of the game [menu, menu_settings, level, etc]
 current_level = level_1
