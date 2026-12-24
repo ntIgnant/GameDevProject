@@ -29,7 +29,7 @@ def _read_volume(data, key, default):
     value = data.get(key, default)
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return default
-    return max(0.0, min(1.0, float(value))) # Clamp between 0% and 100%
+    return float(max(0.0, min(1.0, value))) # Clamp between 0% and 100%
 
 
 def _read_bool(data, key, default):
@@ -72,7 +72,7 @@ def load():
     video = data.get("video", {})
     if isinstance(video, dict):
         resolution = video.get("resolution")
-        if resolution in settings.RESOLUTIONS:
+        if isinstance(resolution, str) and resolution in settings.RESOLUTIONS:
             settings.set_resolution(resolution)
 
         fps = str(video.get("fps", ""))
