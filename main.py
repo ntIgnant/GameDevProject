@@ -12,10 +12,12 @@ import Game.game_over as game_over
 import Game.audio as audio
 import Game.story_frames as story_frames
 import Game.menu_controls as menu_controls # controls/rules menu settings
+import Game.save_data as save_data # JSON save file (settings + progress)
 
 pygame.init()
 audio.init_audio()
 audio.load_game_sfx()
+save_data.load() # Load saved settings/progress before creating the window (resolution may change)
 
 screen = pygame.display.set_mode(settings.CURRENT_SCREEN_SIZE)
 
@@ -111,6 +113,7 @@ while running:
                 if action == "new_game":
                     intro_story_seen = False
                     settings.LEVELS_COMPLETED.clear() # Clear all the completed levels to start a new game
+                    save_data.save()
                     start_level_with_intro(level_1)
                 
                 # Case when the 'continue / start' button is pressed | start the game from the last level that was completed
@@ -144,10 +147,12 @@ while running:
             action = menu_settings.handle_event(event)
             # Case of 'back' button inside settings menu
             if action == "back":
+                save_data.save() # Persist volume/mute changes when leaving the settings menu
                 set_state("menu")
             
             # Case of 'switch resolution' in settings menu
             elif action == "switch_resolution":
+                save_data.save()
                 screen = pygame.display.set_mode(settings.CURRENT_SCREEN_SIZE)
 
                 # In the change of resolution, it can get wierd because the assets have fixed resolutions and sizes
@@ -199,14 +204,17 @@ while running:
             if current_level is level_1:
                 if 1 not in settings.LEVELS_COMPLETED:
                     settings.LEVELS_COMPLETED.append(1)
+                save_data.save()
                 start_story_frame("scene_02", level_2)
             elif current_level is level_2:
                 if 2 not in settings.LEVELS_COMPLETED:
                     settings.LEVELS_COMPLETED.append(2)
+                save_data.save()
                 start_level(level_3)
             elif current_level is level_3:
                 if 3 not in settings.LEVELS_COMPLETED:
                     settings.LEVELS_COMPLETED.append(3)
+                save_data.save()
                 start_final_story_frame()
 
     elif state == "story_frame":
@@ -236,6 +244,7 @@ while running:
 
     pygame.display.update()
 
+save_data.save() # Save one last time when closing the game
 audio.stop_all_sfx()
 audio.stop_music()
 pygame.quit()

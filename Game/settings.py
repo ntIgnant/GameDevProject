@@ -26,7 +26,13 @@ FPS_OPTIONS = {"30": 30, "60": 60, "120": 120}
 CURRENT_FPS = "60" # Default value for the FPS
 FPS = FPS_OPTIONS[CURRENT_FPS] # Value aplied in game
 
+def set_fps(name):
+    global CURRENT_FPS, FPS
 
-# Game Progress (NEEDS TO BE CHANGED TO CONFIG FILE LATER e.g JSON FILE)
+    CURRENT_FPS = name
+    FPS = FPS_OPTIONS[CURRENT_FPS]
+
+
+# Game Progress (loaded from / saved to the JSON save file, see Game/save_data.py)
 TOTAL_LEVELS = 4
 LEVELS_COMPLETED = [] # Initially as empty list (new game)
