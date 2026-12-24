@@ -6,6 +6,10 @@ Game/Level_1/__pycache__/
 # File types
 *.pyc
 
+# Local save file (settings + progress)
+save_data.json
+save_data.json.tmp
+
 # Editor Configs
 .vscode/
 .idea/
